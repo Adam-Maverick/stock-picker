@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Nasdaq 100 Stock Picker - Technical and Fundamental Analysis Tool for identifying trading opportunities">
+    <meta name="keywords" content="stock picking, nasdaq 100, technical analysis, fundamental analysis, trading">
+    <title>Stock Picker Pro | Nasdaq 100 Analysis</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./styles/main.css">
+
+    <!-- Favicon (data URI) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <div>
+                    <h1>Stock Picker Pro</h1>
+                    <span class="logo-subtitle">Nasdaq 100 Analyst</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="scanBtn" class="btn btn-primary">
+                    🔍 Scan Markets
+                </button>
+                <button id="enableNotifications" class="btn btn-secondary">
+                    🔔 Enable Alerts
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Settings Panel -->
+    <section class="settings-panel">
+        <div class="settings-grid">
+            <div class="setting-group">
+                <label for="alertThreshold">Alert Threshold (Score)</label>
+                <div class="input-group">
+                    <input type="number" id="alertThreshold" min="0" max="100" value="65">
+                    <span style="color: var(--text-muted); padding: 8px;">/ 100</span>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Quick Mode</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="demoMode" checked>
+                    <label for="demoMode" style="color: var(--text-secondary); font-size: 0.875rem;">
+                        Use Demo Data (saves API calls)
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Status Message -->
+        <div id="statusMessage" class="status-message info">
+            Ready to analyze. Click "Scan Markets" to find opportunities.
+        </div>
+
+        <!-- Summary Stats -->
+        <section class="summary-section">
+            <div id="summaryStats"></div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="strong buy">Strong Buy</button>
+            <button class="filter-btn" data-filter="buy">Buy</button>
+            <button class="filter-btn" data-filter="hold">Hold</button>
+            <button class="filter-btn" data-filter="sell">Sell / Strong Sell</button>
+        </section>
+
+        <!-- Stock Grid -->
+        <section id="stockGrid" class="stock-grid">
+            <!-- Stock cards will be inserted here dynamically -->
+        </section>
+    </main>
+
+    <!-- Stock Detail Modal -->
+    <div id="stockModal" class="modal">
+        <div id="modalContent" class="modal-content">
+            <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+            <!-- Modal content populated dynamically -->
+        </div>
+    </div>
+
+    <!-- Disclaimer Footer -->
+    <footer
+        style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 2rem;">
+        <p><strong>⚠️ Disclaimer:</strong> This tool is for educational and informational purposes only. Not financial
+            advice.</p>
+        <p>Data may be delayed. Past performance does not guarantee future results. Always do your own research.</p>
+        <p style="margin-top: 1rem;">© 2024 Stock Picker Pro | Powered by <a href="https://finnhub.io" target="_blank"
+                style="color: var(--primary);">Finnhub API</a></p>
+    </footer>
+
+    <!-- Configuration - Try local config first, fall back to default if not found -->
+    <script src="config.local.js" onerror="
+        console.log('config.local.js not found, loading default config...');
+        var s = document.createElement('script');
+        s.src = 'config.js';
+        document.head.appendChild(s);
+    "></script>
+
+    <!-- Scripts -->
+    <script src="./scripts/api/stockService.js"></script>
+    <script src="./scripts/analysis/indicators.js"></script>
+    <script src="./scripts/analysis/technical.js"></script>
+    <script src="./scripts/analysis/fundamental.js"></script>
+    <script src="./scripts/scoring/stockScorer.js"></script>
+    <script src="./scripts/notifications/alertService.js"></script>
+    <script src="./scripts/app.js"></script>
+</body>
+
+</html>
